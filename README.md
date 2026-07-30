@@ -46,19 +46,57 @@ dotnet test
 
 **真机验收必须在虚拟机中进行**（Hyper-V/VMware 快照，测完回滚），测试矩阵见 `plan.md` Phase 5。
 
-## 部署
+## 构建发布版（.exe）
 
-1. 单文件发布：
+### 一键构建（推荐）
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build.ps1
+```
+
+一条命令同时产出两种版本到 `dist\` 目录：
+
+| 产物 | 说明 |
+|------|------|
+| `WinSlim-1.0.0-portable.zip` | **免安装版**。解压即用：右键 `WinSlim.exe` → 以管理员身份运行（或直接双击，UAC 会自动请求提权）。自包含 .NET 运行时，无任何依赖 |
+| `WinSlim-Setup-1.0.0.exe` | **安装版**。标准安装向导：安装到 Program Files、创建开始菜单/桌面快捷方式、支持控制面板卸载 |
+
+前置条件：
+
+1. **.NET 8 SDK**（两种版本都需要）：
 
    ```powershell
-   powershell -ExecutionPolicy Bypass -File scripts\publish.ps1
+   winget install Microsoft.DotNet.SDK.8
    ```
 
-   产物在 `publish\`：`WinSlim.exe`（约 156MB，自包含）+ `Rules\rules.json`（可独立替换更新规则库，无需重新编译）。
+2. **Inno Setup 6**（仅安装版需要，缺失时脚本会自动跳过安装版只出免安装版）：
 
-2. 安装包（可选）：安装 [Inno Setup 6](https://jrsoftware.org/isinfo.php)，编译 `installer\WinSlim.iss`，产出 `installer\output\WinSlim-Setup-1.0.0.exe`。
+   ```powershell
+   winget install -e --id JRSoftware.InnoSetup --scope user
+   ```
 
-3. 代码签名（可选但建议）：清理类软件易被杀软误报，正式分发前对 exe 和安装包签名。
+### 分步构建
+
+只要免安装版的单文件 exe：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\publish.ps1
+# 产物在 publish\：WinSlim.exe（自包含单文件）+ Rules\rules.json（可独立替换更新规则库）
+```
+
+只重新编译安装包（需先执行过 publish）：
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\WinSlim.iss /Odist
+```
+
+### 版本号更新
+
+发新版本时需同步修改三处：`WinSlim.App\WinSlim.App.csproj` 与 `WinSlim.Core\WinSlim.Core.csproj` 的 `<Version>`、`installer\WinSlim.iss` 的 `#define MyAppVersion`、`scripts\build.ps1` 的 `$version`。
+
+### 代码签名（可选但建议）
+
+清理类软件易被杀毒软件误报，正式分发前建议对 `WinSlim.exe` 和安装包进行代码签名。
 
 ## 数据位置
 

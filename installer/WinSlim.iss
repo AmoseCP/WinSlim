@@ -24,7 +24,8 @@ WizardStyle=modern
 UninstallDisplayIcon={app}\{#MyAppExeName}
 
 [Languages]
-Name: "chinesesimplified"; MessagesFile: "compiler:Default.isl"
+; 安装向导框架文案用官方默认语言文件；任务/运行等自定义文案均为中文
+Name: "default"; MessagesFile: "compiler:Default.isl"
 
 [Files]
 Source: "..\publish\WinSlim.exe"; DestDir: "{app}"; Flags: ignoreversion
