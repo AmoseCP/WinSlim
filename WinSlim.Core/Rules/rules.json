@@ -1,0 +1,204 @@
+[
+  {
+    "id": "user-temp",
+    "name": "用户临时文件",
+    "description": "当前用户的临时文件夹（%TEMP%）。程序运行时产生的临时数据，正常情况下用完即弃，但很多程序不会自己清理。",
+    "impact": "无影响。48 小时内修改过的文件会被跳过，避免删到正在使用的文件。",
+    "level": "A",
+    "kind": "Path",
+    "paths": ["%TEMP%"],
+    "minFileAgeHours": 48,
+    "recursive": true,
+    "enabledByDefault": true
+  },
+  {
+    "id": "windows-temp",
+    "name": "系统临时文件",
+    "description": "Windows 系统级临时文件夹（C:\\Windows\\Temp）。系统组件和以管理员身份运行的程序产生的临时数据。",
+    "impact": "无影响。48 小时内修改过的文件会被跳过。",
+    "level": "A",
+    "kind": "Path",
+    "paths": ["%SystemRoot%\\Temp"],
+    "minFileAgeHours": 48,
+    "recursive": true,
+    "enabledByDefault": true
+  },
+  {
+    "id": "recycle-bin",
+    "name": "回收站",
+    "description": "所有磁盘上回收站里的文件。这些是你已经删除过一次的文件。",
+    "impact": "清空后回收站里的文件无法再还原。注意：此项通过系统 API 清空，不经过隔离区。",
+    "level": "A",
+    "kind": "RecycleBin",
+    "enabledByDefault": true
+  },
+  {
+    "id": "thumbnail-cache",
+    "name": "缩略图缓存",
+    "description": "资源管理器为图片、视频生成的缩略图缓存（thumbcache_*.db / iconcache_*.db）。",
+    "impact": "无影响。下次浏览文件夹时系统会自动重新生成，首次打开图片文件夹会稍慢。正在被资源管理器占用的缓存文件会自动跳过。",
+    "level": "A",
+    "kind": "Path",
+    "paths": ["%LocalAppData%\\Microsoft\\Windows\\Explorer"],
+    "filePatterns": ["thumbcache_*.db", "iconcache_*.db"],
+    "minFileAgeHours": 0,
+    "recursive": false,
+    "enabledByDefault": true
+  },
+  {
+    "id": "windows-update-cache",
+    "name": "Windows 更新下载缓存",
+    "description": "Windows 更新已下载的安装包残留（C:\\Windows\\SoftwareDistribution\\Download）。更新安装完成后这些文件就没用了。",
+    "impact": "无影响。如果有更新正在下载会被重新下载。48 小时内的文件会被跳过，避免影响正在进行的更新。",
+    "level": "A",
+    "kind": "Path",
+    "paths": ["%SystemRoot%\\SoftwareDistribution\\Download"],
+    "minFileAgeHours": 48,
+    "recursive": true,
+    "enabledByDefault": true
+  },
+  {
+    "id": "chrome-cache",
+    "name": "Chrome 浏览器缓存",
+    "description": "Google Chrome 的网页缓存（不含 Cookies、密码、历史记录，这些绝不会被碰）。",
+    "impact": "无影响。已登录网站不受影响，首次重新打开网页会稍慢。建议清理前关闭浏览器，正在占用的文件会自动跳过。",
+    "level": "A",
+    "kind": "Path",
+    "paths": [
+      "%LocalAppData%\\Google\\Chrome\\User Data\\*\\Cache",
+      "%LocalAppData%\\Google\\Chrome\\User Data\\*\\Code Cache",
+      "%LocalAppData%\\Google\\Chrome\\User Data\\*\\GPUCache"
+    ],
+    "minFileAgeHours": 0,
+    "recursive": true,
+    "enabledByDefault": true
+  },
+  {
+    "id": "edge-cache",
+    "name": "Edge 浏览器缓存",
+    "description": "Microsoft Edge 的网页缓存（不含 Cookies、密码、历史记录）。",
+    "impact": "无影响。已登录网站不受影响，首次重新打开网页会稍慢。建议清理前关闭浏览器，正在占用的文件会自动跳过。",
+    "level": "A",
+    "kind": "Path",
+    "paths": [
+      "%LocalAppData%\\Microsoft\\Edge\\User Data\\*\\Cache",
+      "%LocalAppData%\\Microsoft\\Edge\\User Data\\*\\Code Cache",
+      "%LocalAppData%\\Microsoft\\Edge\\User Data\\*\\GPUCache"
+    ],
+    "minFileAgeHours": 0,
+    "recursive": true,
+    "enabledByDefault": true
+  },
+  {
+    "id": "firefox-cache",
+    "name": "Firefox 浏览器缓存",
+    "description": "Mozilla Firefox 的网页缓存（cache2 目录，不含书签、密码、历史记录）。",
+    "impact": "无影响。首次重新打开网页会稍慢。建议清理前关闭浏览器，正在占用的文件会自动跳过。",
+    "level": "A",
+    "kind": "Path",
+    "paths": ["%LocalAppData%\\Mozilla\\Firefox\\Profiles\\*\\cache2"],
+    "minFileAgeHours": 0,
+    "recursive": true,
+    "enabledByDefault": true
+  },
+  {
+    "id": "prefetch",
+    "name": "预读取文件（Prefetch）",
+    "description": "Windows 记录程序启动方式的预读取文件（C:\\Windows\\Prefetch\\*.pf），用于加速程序启动。",
+    "impact": "清理后程序前几次启动会稍慢，之后系统会重新生成。收益很小，因此默认关闭。",
+    "level": "A",
+    "kind": "Path",
+    "paths": ["%SystemRoot%\\Prefetch"],
+    "filePatterns": ["*.pf"],
+    "minFileAgeHours": 0,
+    "recursive": false,
+    "enabledByDefault": false
+  },
+  {
+    "id": "windows-old",
+    "name": "旧系统备份（Windows.old）",
+    "description": "系统大版本升级时保留的旧系统完整备份，通常占用 10~30GB。升级后系统运行正常即可删除。",
+    "impact": "删除后将无法回退到升级前的旧版本 Windows。请确认当前系统已稳定运行一段时间再删。",
+    "level": "B",
+    "kind": "Path",
+    "paths": ["%SystemDrive%\\Windows.old"],
+    "minFileAgeHours": 0,
+    "recursive": true,
+    "enabledByDefault": false
+  },
+  {
+    "id": "hibernation",
+    "name": "休眠文件（hiberfil.sys）",
+    "description": "休眠功能的内存镜像文件，大小约等于内存容量。不使用休眠（合盖睡眠不算休眠）可以关闭。",
+    "impact": "关闭后无法使用休眠和快速启动功能。通过 powercfg /h off 系统命令关闭，不直接删文件，随时可用 powercfg /h on 恢复。",
+    "level": "B",
+    "kind": "Hibernation",
+    "enabledByDefault": false
+  },
+  {
+    "id": "minidump",
+    "name": "系统崩溃小型转储",
+    "description": "系统蓝屏时生成的小型内存转储文件（C:\\Windows\\Minidump\\*.dmp），用于事后分析崩溃原因。",
+    "impact": "删除后无法分析历史蓝屏原因。如果最近没有蓝屏问题需要排查，可以安全删除。",
+    "level": "B",
+    "kind": "Path",
+    "paths": ["%SystemRoot%\\Minidump"],
+    "filePatterns": ["*.dmp"],
+    "minFileAgeHours": 0,
+    "recursive": false,
+    "enabledByDefault": false
+  },
+  {
+    "id": "memory-dump",
+    "name": "完整内存转储（MEMORY.DMP）",
+    "description": "系统蓝屏时生成的完整内存转储文件（C:\\Windows\\MEMORY.DMP），可能有数 GB。",
+    "impact": "删除后无法分析对应那次崩溃。如果最近没有蓝屏问题需要排查，可以安全删除。",
+    "level": "B",
+    "kind": "Path",
+    "paths": ["%SystemRoot%"],
+    "filePatterns": ["MEMORY.DMP"],
+    "minFileAgeHours": 0,
+    "recursive": false,
+    "enabledByDefault": false
+  },
+  {
+    "id": "npm-cache",
+    "name": "npm 缓存",
+    "description": "Node.js 包管理器 npm 的下载缓存。仅在检测到该目录时显示。",
+    "impact": "无影响。之后安装依赖时需要重新下载，会稍慢。",
+    "level": "B",
+    "kind": "Path",
+    "paths": ["%LocalAppData%\\npm-cache", "%AppData%\\npm-cache"],
+    "minFileAgeHours": 0,
+    "recursive": true,
+    "enabledByDefault": false
+  },
+  {
+    "id": "pip-cache",
+    "name": "pip 缓存",
+    "description": "Python 包管理器 pip 的下载缓存。仅在检测到该目录时显示。",
+    "impact": "无影响。之后安装 Python 包时需要重新下载，会稍慢。",
+    "level": "B",
+    "kind": "Path",
+    "paths": ["%LocalAppData%\\pip\\cache"],
+    "minFileAgeHours": 0,
+    "recursive": true,
+    "enabledByDefault": false
+  },
+  {
+    "id": "nuget-cache",
+    "name": "NuGet 缓存",
+    "description": ".NET 包管理器 NuGet 的 HTTP 下载缓存（不含已安装的全局包目录）。仅在检测到该目录时显示。",
+    "impact": "无影响。之后还原 .NET 依赖时需要重新下载元数据，会稍慢。",
+    "level": "B",
+    "kind": "Path",
+    "paths": [
+      "%LocalAppData%\\NuGet\\v3-cache",
+      "%LocalAppData%\\NuGet\\http-cache",
+      "%LocalAppData%\\NuGet\\plugins-cache"
+    ],
+    "minFileAgeHours": 0,
+    "recursive": true,
+    "enabledByDefault": false
+  }
+]

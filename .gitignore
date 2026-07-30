@@ -1,0 +1,15 @@
+# 构建产物
+bin/
+obj/
+publish/
+installer/output/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# 测试
+TestResults/
+*.trx

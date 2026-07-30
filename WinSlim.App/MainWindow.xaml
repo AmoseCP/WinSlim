@@ -1,0 +1,105 @@
+<Window x:Class="WinSlim.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:WinSlim.App.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
+        Title="{Binding WindowTitle}"
+        Height="780" Width="1220" MinHeight="580" MinWidth="960"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Microsoft YaHei UI" FontSize="13"
+        Foreground="{StaticResource TextPrimary}"
+        Background="{StaticResource Bg}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="208" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- 左侧导航 -->
+        <Border Grid.Column="0" Background="{StaticResource Sidebar}">
+            <DockPanel>
+                <!-- Logo -->
+                <StackPanel DockPanel.Dock="Top" Margin="22,26,20,28">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Background="{StaticResource Accent}" CornerRadius="8"
+                                Width="32" Height="32" VerticalAlignment="Center">
+                            <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="15"
+                                       Foreground="White" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="WinSlim" FontSize="21" FontWeight="Bold" Foreground="White"
+                                   VerticalAlignment="Center" Margin="10,0,0,0" />
+                    </StackPanel>
+                    <TextBlock Text="宁可少删 · 不可误删" FontSize="11"
+                               Foreground="{StaticResource SidebarText}" Margin="42,4,0,0" />
+                </StackPanel>
+
+                <!-- 底部版本 -->
+                <TextBlock DockPanel.Dock="Bottom" Text="{Binding VersionText}"
+                           Foreground="#475569" FontSize="11" Margin="24,0,0,18" />
+
+                <!-- 导航列表 -->
+                <ListBox ItemsSource="{Binding Pages}" SelectedItem="{Binding SelectedPage}"
+                         Background="Transparent" BorderThickness="0" Margin="12,0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Foreground" Value="{StaticResource SidebarText}" />
+                            <Setter Property="Cursor" Value="Hand" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Grid Margin="0,2">
+                                            <Border x:Name="Bd" Background="Transparent" CornerRadius="8"
+                                                    Padding="14,10">
+                                                <ContentPresenter />
+                                            </Border>
+                                            <Border x:Name="Indicator" Width="3" CornerRadius="2"
+                                                    HorizontalAlignment="Left" Margin="2,9"
+                                                    Background="{StaticResource Accent}"
+                                                    Visibility="Collapsed" />
+                                        </Grid>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Bd" Property="Background"
+                                                        Value="{StaticResource SidebarActive}" />
+                                                <Setter TargetName="Indicator" Property="Visibility"
+                                                        Value="Visible" />
+                                                <Setter Property="Foreground"
+                                                        Value="{StaticResource SidebarTextActive}" />
+                                            </Trigger>
+                                            <MultiTrigger>
+                                                <MultiTrigger.Conditions>
+                                                    <Condition Property="IsMouseOver" Value="True" />
+                                                    <Condition Property="IsSelected" Value="False" />
+                                                </MultiTrigger.Conditions>
+                                                <Setter TargetName="Bd" Property="Background"
+                                                        Value="{StaticResource SidebarHover}" />
+                                            </MultiTrigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Icon}" FontFamily="Segoe MDL2 Assets"
+                                           FontSize="15" VerticalAlignment="Center" Margin="4,0,12,0" />
+                                <TextBlock Text="{Binding Title}" FontSize="13.5"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- 右侧内容 -->
+        <ContentControl Grid.Column="1" Content="{Binding SelectedPage.Content}" Margin="26,22,26,22" />
+    </Grid>
+</Window>

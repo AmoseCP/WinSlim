@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinSlim.Core", "WinSlim.Core\WinSlim.Core.csproj", "{76160AB7-6A5F-47BF-B165-B85447D39D8B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinSlim.App", "WinSlim.App\WinSlim.App.csproj", "{0DC9000E-BE3A-4021-A794-4BAC09A296CA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinSlim.Tests", "WinSlim.Tests\WinSlim.Tests.csproj", "{D78F4630-7C1A-42C0-85B0-7E83BEB427C5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{76160AB7-6A5F-47BF-B165-B85447D39D8B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{76160AB7-6A5F-47BF-B165-B85447D39D8B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{76160AB7-6A5F-47BF-B165-B85447D39D8B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{76160AB7-6A5F-47BF-B165-B85447D39D8B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0DC9000E-BE3A-4021-A794-4BAC09A296CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0DC9000E-BE3A-4021-A794-4BAC09A296CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0DC9000E-BE3A-4021-A794-4BAC09A296CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0DC9000E-BE3A-4021-A794-4BAC09A296CA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D78F4630-7C1A-42C0-85B0-7E83BEB427C5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D78F4630-7C1A-42C0-85B0-7E83BEB427C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D78F4630-7C1A-42C0-85B0-7E83BEB427C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D78F4630-7C1A-42C0-85B0-7E83BEB427C5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

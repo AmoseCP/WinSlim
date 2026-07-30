@@ -1,0 +1,114 @@
+<UserControl x:Class="WinSlim.App.Views.CleanupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:WinSlim.App.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:CleanupViewModel}">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="清理" Style="{StaticResource PageTitle}" />
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource PageSubtitle}"
+                   Text="所有清理先只读预览、后确认执行；文件移入隔离区，保留期内随时可还原。" />
+
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource ActionButton}" Command="{Binding ScanCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                   VerticalAlignment="Center" Margin="0,1,7,0" />
+                        <TextBlock Text="扫描（只读预览）" />
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource PrimaryButton}" Command="{Binding CleanCommand}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                                   VerticalAlignment="Center" Margin="0,1,7,0" />
+                        <TextBlock Text="清理选中项" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+            <TextBlock Text="{Binding SelectionSummary}" HorizontalAlignment="Right"
+                       VerticalAlignment="Center" Foreground="{StaticResource AccentText}"
+                       FontWeight="SemiBold" />
+        </Grid>
+
+        <TextBlock DockPanel.Dock="Top" Text="{Binding StatusText}" Style="{StaticResource HintText}"
+                   Margin="0,0,0,12" />
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding ItemsView}" Margin="0,0,4,0">
+                <ItemsControl.GroupStyle>
+                    <GroupStyle>
+                        <GroupStyle.HeaderTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="13"
+                                           Foreground="{StaticResource TextSecondary}"
+                                           Margin="2,14,0,8" />
+                            </DataTemplate>
+                        </GroupStyle.HeaderTemplate>
+                    </GroupStyle>
+                </ItemsControl.GroupStyle>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,4,10" Padding="14,12">
+                            <StackPanel>
+                                <DockPanel>
+                                    <CheckBox IsChecked="{Binding IsSelected}" VerticalAlignment="Center" />
+
+                                    <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding SizeText}" FontWeight="Bold" FontSize="16"
+                                                   HorizontalAlignment="Right"
+                                                   Foreground="{StaticResource TextPrimary}" />
+                                        <TextBlock Text="{Binding CountText}" FontSize="11"
+                                                   HorizontalAlignment="Right"
+                                                   Foreground="{StaticResource TextMuted}" />
+                                    </StackPanel>
+
+                                    <Border x:Name="Badge" Style="{StaticResource BadgeBorder}"
+                                            Background="{StaticResource BadgeABg}" Margin="10,0,0,0">
+                                        <TextBlock x:Name="BadgeText" FontSize="11" FontWeight="Bold"
+                                                   Foreground="{StaticResource BadgeAFg}">
+                                            <Run Text="{Binding LevelBadge, Mode=OneWay}" /><Run Text=" 级" />
+                                        </TextBlock>
+                                    </Border>
+                                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold"
+                                               Margin="10,0,0,0" VerticalAlignment="Center" />
+                                </DockPanel>
+
+                                <TextBlock Text="{Binding Description}" Style="{StaticResource HintText}"
+                                           FontSize="12" Margin="28,8,90,0" />
+                                <TextBlock Text="{Binding Impact}" FontSize="12" TextWrapping="Wrap"
+                                           Foreground="{StaticResource WarnText}" Margin="28,4,90,0" />
+                                <Expander Header="查看文件列表" Margin="26,8,0,0"
+                                          Visibility="{Binding HasFiles, Converter={StaticResource BoolToVis}}">
+                                    <Border Background="#F8FAFC" CornerRadius="8" Margin="0,6,0,0" Padding="4">
+                                        <ListBox ItemsSource="{Binding FileDisplayList}" MaxHeight="220"
+                                                 Background="Transparent" BorderThickness="0"
+                                                 FontFamily="Consolas" FontSize="11"
+                                                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                                 VirtualizingPanel.IsVirtualizing="True" />
+                                    </Border>
+                                </Expander>
+                            </StackPanel>
+                        </Border>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding LevelBadge}" Value="B">
+                                <Setter TargetName="Badge" Property="Background"
+                                        Value="{StaticResource BadgeBBg}" />
+                                <Setter TargetName="BadgeText" Property="Foreground"
+                                        Value="{StaticResource BadgeBFg}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding LevelBadge}" Value="C">
+                                <Setter TargetName="Badge" Property="Background"
+                                        Value="{StaticResource BadgeCBg}" />
+                                <Setter TargetName="BadgeText" Property="Foreground"
+                                        Value="{StaticResource BadgeCFg}" />
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>
