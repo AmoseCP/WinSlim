@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="WinSlim.App/Assets/logo.png" width="128" alt="WinSlim logo" />
+</p>
+
 # WinSlim
 
 安全、透明、可还原的 Windows 磁盘瘦身工具。核心理念：**宁可少删，不可误删**。

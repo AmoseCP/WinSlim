@@ -7,6 +7,7 @@
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
         Title="{Binding WindowTitle}"
+        Icon="/Assets/app.ico"
         Height="780" Width="1220" MinHeight="580" MinWidth="960"
         WindowStartupLocation="CenterScreen"
         FontFamily="Microsoft YaHei UI" FontSize="13"
@@ -24,12 +25,8 @@
                 <!-- Logo -->
                 <StackPanel DockPanel.Dock="Top" Margin="22,26,20,28">
                     <StackPanel Orientation="Horizontal">
-                        <Border Background="{StaticResource Accent}" CornerRadius="8"
-                                Width="32" Height="32" VerticalAlignment="Center">
-                            <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="15"
-                                       Foreground="White" HorizontalAlignment="Center"
-                                       VerticalAlignment="Center" />
-                        </Border>
+                        <Image Source="/Assets/logo.png" Width="34" Height="34"
+                               VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" />
                         <TextBlock Text="WinSlim" FontSize="21" FontWeight="Bold" Foreground="White"
                                    VerticalAlignment="Center" Margin="10,0,0,0" />
                     </StackPanel>

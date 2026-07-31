@@ -21,6 +21,7 @@ PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 WizardStyle=modern
+SetupIconFile=..\WinSlim.App\Assets\app.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 
 [Languages]
